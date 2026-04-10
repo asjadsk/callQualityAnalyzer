@@ -1,0 +1,112 @@
+{
+  "transcript": "Hello, thank you for calling. I understand the billing issue. The refund processed. Have a great day.",
+  "transcript_clean": "Hello, thank you for calling. I understand the billing issue. The refund processed. Have a great day.",
+  "analysis": {
+    "greeting_detected": true,
+    "greeting_phrases": [
+      "hello"
+    ],
+    "opening_detected": true,
+    "opening_phrases": [
+      "thank you for calling"
+    ],
+    "closing_detected": true,
+    "closing_phrases": [
+      "have a great day"
+    ],
+    "empathy_detected": true,
+    "empathy_phrases": [
+      "i understand"
+    ],
+    "escalation_detected": true,
+    "escalation_keywords": [
+      "refund"
+    ],
+    "call_context_detected": true,
+    "call_context_keywords": [
+      "thank you for calling",
+      "billing",
+      "issue",
+      "refund"
+    ],
+    "call_context_confidence": 1.0,
+    "issue_type": "billing",
+    "issue_type_keywords": [
+      "billing",
+      "refund"
+    ],
+    "issue_type_confidence": 0.7999999999999999,
+    "resolution_detected": true,
+    "resolution_quality": "complete",
+    "resolution_phrases": [
+      "refund processed"
+    ],
+    "next_step_detected": false,
+    "next_step_phrases": [],
+    "customer_sentiment": "positive",
+    "customer_sentiment_confidence": 0.8,
+    "agent_professionalism": "professional",
+    "agent_professionalism_phrases": [
+      "thank you"
+    ]
+  },
+  "score": 75,
+  "score_note": null,
+  "score_breakdown": {
+    "total": 75,
+    "items": [
+      {
+        "rule": "base",
+        "points": 50,
+        "reason": "Base score for a completed call"
+      },
+      {
+        "rule": "greeting",
+        "points": 10,
+        "reason": "Greeting detected"
+      },
+      {
+        "rule": "closing",
+        "points": 10,
+        "reason": "Closing detected"
+      },
+      {
+        "rule": "empathy",
+        "points": 15,
+        "reason": "Empathy phrase detected"
+      },
+      {
+        "rule": "escalation",
+        "points": -15,
+        "reason": "Escalation keyword detected"
+      },
+      {
+        "rule": "resolution_complete",
+        "points": 12,
+        "reason": "Complete resolution detected"
+      },
+      {
+        "rule": "sentiment_positive",
+        "points": 5,
+        "reason": "Positive customer sentiment"
+      },
+      {
+        "rule": "length",
+        "points": 5,
+        "reason": "Short conversation"
+      },
+      {
+        "rule": "short_transcript_cap",
+        "points": -17,
+        "reason": "Score capped due to very short transcript"
+      }
+    ]
+  },
+  "analysis_id": "4d02af617faf4c728cedf9bcdaa493ce",
+  "timestamp": "2026-04-10T01:44:03.104629+00:00",
+  "input_type": "text",
+  "transcript_paths": {
+    "raw": "/Users/shkasjad/callQualityAnalyzer/data/transcripts/4d02af617faf4c728cedf9bcdaa493ce.txt",
+    "clean": "/Users/shkasjad/callQualityAnalyzer/data/transcripts/4d02af617faf4c728cedf9bcdaa493ce.clean.txt"
+  }
+}
