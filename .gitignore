@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.venv/
+.env
+.env.*
+
+# Runtime data
+/data/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+
+# Node/Vite (frontend)
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.vite/
+
+# Editor
+.vscode/
+.idea/
