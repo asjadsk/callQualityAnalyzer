@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import AnalysisDetail from "../components/AnalysisDetail";
 import AnalysisTable from "../components/AnalysisTable";
 import FiltersBar, { Filters } from "../components/FiltersBar";
-import { fetchAnalyses, fetchAnalysisById } from "../services/api";
+import { exportAnalysis, fetchAnalyses, fetchAnalysisById, reprocessAnalysis } from "../services/api";
 import type { AnalysisDetail as AnalysisDetailType, AnalysisSummary } from "../types";
 
 const DEFAULT_LIMIT = 20;
@@ -21,6 +21,7 @@ const Dashboard = () => {
   const [detail, setDetail] = useState<AnalysisDetailType | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
   const [detailError, setDetailError] = useState<string | null>(null);
+  const [detailActionLoading, setDetailActionLoading] = useState(false);
 
   const [limit] = useState(DEFAULT_LIMIT);
   const [offset, setOffset] = useState(0);
@@ -90,6 +91,37 @@ const Dashboard = () => {
     };
   }, [selectedId]);
 
+  const handleReprocess = async (analysisId: string) => {
+    setDetailActionLoading(true);
+    try {
+      const result = await reprocessAnalysis(analysisId);
+      setSelectedId(result.analysis_id);
+      setDetail(result);
+    } catch (err) {
+      setDetailError(err instanceof Error ? err.message : "Failed to reprocess analysis");
+    } finally {
+      setDetailActionLoading(false);
+    }
+  };
+
+  const handleExport = async (analysisId: string) => {
+    setDetailActionLoading(true);
+    try {
+      const result = await exportAnalysis(analysisId);
+      const blob = new Blob([JSON.stringify(result, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `analysis-${analysisId}.json`;
+      link.click();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      setDetailError(err instanceof Error ? err.message : "Failed to export analysis");
+    } finally {
+      setDetailActionLoading(false);
+    }
+  };
+
   const handleFilterChange = (next: Filters) => {
     setFilters(next);
     setOffset(0);
@@ -134,7 +166,14 @@ const Dashboard = () => {
         )}
       </div>
 
-      <AnalysisDetail analysis={detail} loading={detailLoading} error={detailError} />
+      <AnalysisDetail
+        analysis={detail}
+        loading={detailLoading}
+        error={detailError}
+        onReprocess={handleReprocess}
+        onExport={handleExport}
+        actionLoading={detailActionLoading}
+      />
     </div>
   );
 };

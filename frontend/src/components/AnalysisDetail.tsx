@@ -4,6 +4,9 @@ type Props = {
   analysis?: AnalysisDetail | null;
   loading: boolean;
   error?: string | null;
+  onReprocess?: (analysisId: string) => void;
+  onExport?: (analysisId: string) => void;
+  actionLoading?: boolean;
 };
 
 const formatBoolean = (value?: boolean | null) => {
@@ -12,7 +15,7 @@ const formatBoolean = (value?: boolean | null) => {
   return "-";
 };
 
-const AnalysisDetail = ({ analysis, loading, error }: Props) => {
+const AnalysisDetail = ({ analysis, loading, error, onReprocess, onExport, actionLoading }: Props) => {
   if (loading) {
     return <div className="card">Loading analysis details...</div>;
   }
@@ -33,7 +36,23 @@ const AnalysisDetail = ({ analysis, loading, error }: Props) => {
 
   return (
     <div className="card">
-      <h2>Analysis Detail</h2>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <h2>Analysis Detail</h2>
+        {analysis ? (
+          <div style={{ display: "flex", gap: 8 }}>
+            {onReprocess && (
+              <button onClick={() => onReprocess(analysis.analysis_id)} disabled={actionLoading}>
+                {actionLoading ? "Working..." : "Reprocess"}
+              </button>
+            )}
+            {onExport && (
+              <button onClick={() => onExport(analysis.analysis_id)} disabled={actionLoading}>
+                Export JSON
+              </button>
+            )}
+          </div>
+        ) : null}
+      </div>
       <div className="detail-grid">
         <div className="detail-block">
           <h3>Overview</h3>
@@ -87,6 +106,39 @@ const AnalysisDetail = ({ analysis, loading, error }: Props) => {
           <p className="muted">Score breakdown not returned by API.</p>
         )}
       </div>
+
+      {analysis.insights && (
+        <div style={{ marginTop: 16 }}>
+          <h3>Insights</h3>
+          <div className="detail-grid">
+            <div className="detail-block">
+              <h3>Summary</h3>
+              <p>{analysis.insights.summary ?? "-"}</p>
+            </div>
+            <div className="detail-block">
+              <h3>Risk Flag</h3>
+              <p>
+                <strong>{analysis.insights.risk_flag?.level ?? "-"}</strong> —{" "}
+                {analysis.insights.risk_flag?.reason ?? "-"}
+              </p>
+            </div>
+          </div>
+          <div style={{ marginTop: 8 }}>
+            <h3>Coaching Feedback</h3>
+            {analysis.insights.coaching_feedback?.length ? (
+              <ul className="score-list">
+                {analysis.insights.coaching_feedback.map((item, index) => (
+                  <li key={`${item}-${index}`} className="score-item">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="muted">No coaching feedback.</p>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

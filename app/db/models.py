@@ -18,6 +18,7 @@ class AnalysisRecord(Base):
     issue_type: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     customer_sentiment: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     call_context_detected: Mapped[Optional[bool]] = mapped_column(Boolean, nullable=True)
+    source_analysis_id: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     raw_audio_path: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     raw_transcript_path: Mapped[str] = mapped_column(String, nullable=False)
     clean_transcript_path: Mapped[str] = mapped_column(String, nullable=False)

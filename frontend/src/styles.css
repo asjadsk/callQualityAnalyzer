@@ -23,6 +23,10 @@ body {
   background: #ffffff;
   border-bottom: 1px solid #e5e7eb;
   padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
 .app-header h1 {
@@ -40,6 +44,26 @@ body {
   display: flex;
   flex-direction: column;
   gap: 20px;
+}
+
+.nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nav-button {
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+.nav-button.active {
+  background: #111827;
+  color: #ffffff;
+  border-color: #111827;
 }
 
 .card {
@@ -138,6 +162,25 @@ button:disabled {
   margin: 0 0 8px;
   font-size: 14px;
   color: #374151;
+}
+
+.tab-bar {
+  display: inline-flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.tab {
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.tab.active {
+  background: #eef2ff;
+  border-color: #c7d2fe;
 }
 
 .detail-block p {

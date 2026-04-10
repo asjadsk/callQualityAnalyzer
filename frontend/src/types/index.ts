@@ -25,6 +25,7 @@ export type AnalysisDetail = {
   input_type: string;
   score: number;
   score_note?: string | null;
+  source_analysis_id?: string | null;
   issue_type?: string | null;
   customer_sentiment?: string | null;
   call_context_detected?: boolean | null;
@@ -39,6 +40,11 @@ export type AnalysisDetail = {
     call_context_detected?: boolean | null;
   };
   score_breakdown?: ScoreBreakdown;
+  insights?: {
+    summary?: string;
+    coaching_feedback?: string[];
+    risk_flag?: { level: string; reason: string };
+  } | null;
 };
 
 export type FetchAnalysesParams = {
@@ -48,4 +54,21 @@ export type FetchAnalysesParams = {
   min_score?: number;
   limit?: number;
   offset?: number;
+};
+
+export type BatchItem = {
+  analysis_id: string;
+  score: number;
+  issue_type?: string | null;
+  customer_sentiment?: string | null;
+  risk_level?: string | null;
+};
+
+export type BatchReport = {
+  total_calls: number;
+  avg_score: number;
+  high_risk_calls: number;
+  issue_type_distribution: Record<string, number>;
+  sentiment_distribution: Record<string, number>;
+  items: BatchItem[];
 };

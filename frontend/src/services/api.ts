@@ -1,4 +1,9 @@
-import type { AnalysisDetail, AnalysisSummary, FetchAnalysesParams } from "../types";
+import type {
+  AnalysisDetail,
+  AnalysisSummary,
+  BatchReport,
+  FetchAnalysesParams,
+} from "../types";
 
 const API_BASE_URL = "http://127.0.0.1:8000";
 
@@ -34,5 +39,56 @@ export const fetchAnalyses = async (
 
 export const fetchAnalysisById = async (analysisId: string): Promise<AnalysisDetail> => {
   const response = await fetch(`${API_BASE_URL}/analysis/${analysisId}`);
+  return handleResponse<AnalysisDetail>(response);
+};
+
+export const batchAnalyze = async (transcripts: string[]): Promise<BatchReport> => {
+  const form = new FormData();
+  form.append("transcripts", JSON.stringify(transcripts));
+  const response = await fetch(`${API_BASE_URL}/batch-analyze`, {
+    method: "POST",
+    body: form,
+  });
+  return handleResponse<BatchReport>(response);
+};
+
+export const batchAnalyzeFiles = async (files: File[]): Promise<BatchReport> => {
+  const form = new FormData();
+  files.forEach((file) => form.append("files", file));
+  const response = await fetch(`${API_BASE_URL}/batch-analyze`, {
+    method: "POST",
+    body: form,
+  });
+  return handleResponse<BatchReport>(response);
+};
+
+export const analyzeTranscript = async (transcript: string): Promise<AnalysisDetail> => {
+  const response = await fetch(`${API_BASE_URL}/analyze-transcript`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ transcript }),
+  });
+  return handleResponse<AnalysisDetail>(response);
+};
+
+export const analyzeCall = async (file: File): Promise<AnalysisDetail> => {
+  const form = new FormData();
+  form.append("file", file);
+  const response = await fetch(`${API_BASE_URL}/analyze-call`, {
+    method: "POST",
+    body: form,
+  });
+  return handleResponse<AnalysisDetail>(response);
+};
+
+export const reprocessAnalysis = async (analysisId: string): Promise<AnalysisDetail> => {
+  const response = await fetch(`${API_BASE_URL}/analysis/${analysisId}/reprocess`, {
+    method: "POST",
+  });
+  return handleResponse<AnalysisDetail>(response);
+};
+
+export const exportAnalysis = async (analysisId: string): Promise<AnalysisDetail> => {
+  const response = await fetch(`${API_BASE_URL}/analysis/${analysisId}/export`);
   return handleResponse<AnalysisDetail>(response);
 };

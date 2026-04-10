@@ -44,6 +44,8 @@ _ESCALATION: Iterable[str] = [
     "escalate",
     "escalation",
     "complaint desk",
+    "legal",
+    "higher authority",
 ]
 
 _CALL_CONTEXT_STRONG: Iterable[str] = [
